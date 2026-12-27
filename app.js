@@ -7,6 +7,7 @@
   };
 
   // ---------- ESTADO ----------
+  const TESTE = /[?&]teste\b/.test(location.search);
   let cat = 'favoritas';
   let query = '';
   let queue = [];
@@ -84,7 +85,7 @@
   }
   function renderQueue() {
     $('#fila').hidden = !queue.length;
-    $('#filaLista').textContent = queue.map((s, i) => (i + 1) + '. ' + s.t).join('   ');
+    $('#filaLista').textContent = queue.map((s, i) => (i + 1) + '. ' + s.t).join('  ·  ');
     const p = queue[0];
     $('#proxima').textContent = p ? 'Próxima: ' + p.t : '';
   }
@@ -176,8 +177,9 @@
     }
   }
   function onYTError(e) {
-    const msg = (e.data === 101 || e.data === 150) ? 'Esse vídeo não deixa tocar fora do YouTube.' : 'Não deu para tocar esse vídeo.';
-    $('#tocandoArtista').textContent = msg + ' Pulando em alguns segundos.';
+    const msg = (e.data === 101 || e.data === 150) ? 'O YouTube não deixou tocar esse vídeo aqui.' : 'Não deu para tocar esse vídeo.';
+    if (TESTE) { $('#tocandoArtista').textContent = msg; return; }
+    $('#tocandoArtista').textContent = msg + ' Vou pular para a próxima.';
     setTimeout(next, 4000);
   }
   function cleanTitle(t) {
