@@ -1,0 +1,159 @@
+:root {
+  --bg: #14101f;
+  --bg2: #1f1930;
+  --card: #2a2240;
+  --txt: #ffffff;
+  --txt2: #d7d0ea;
+  --acento: #ffc83d;
+  --acento2: #ff7a59;
+  --ok: #5be38f;
+  --erro: #ff8a8a;
+  --raio: 0.9rem;
+}
+* { box-sizing: border-box; }
+html { font-size: clamp(16px, 1.25vw, 44px); }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #2c1f4d 0%, var(--bg) 55%);
+  background-attachment: fixed;
+  color: var(--txt);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.35;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 0.25rem solid var(--acento); outline-offset: 0.2rem; }
+
+#home { padding: 1.5rem 2.5rem 3rem; max-width: 120rem; margin: 0 auto; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.logo { font-size: 2.4rem; margin: 0; letter-spacing: -0.02em; }
+.topo-acoes { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.pill {
+  border: 0.12rem solid #4a3f6b; background: var(--bg2); color: var(--txt);
+  padding: 0.55rem 1.1rem; border-radius: 99rem; font-size: 1rem; font-weight: 600;
+}
+.pill.mic-off { border-color: var(--acento2); }
+.pill.mic-on { border-color: var(--ok); color: var(--ok); }
+
+.busca { margin: 1.3rem 0 0.8rem; }
+.busca input {
+  width: 100%; padding: 1rem 1.3rem; font-size: 1.5rem; border-radius: var(--raio);
+  border: 0.12rem solid #4a3f6b; background: #0f0c18; color: var(--txt);
+}
+.cats { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.cat {
+  padding: 0.6rem 1.2rem; border-radius: 99rem; border: 0; font-size: 1.15rem; font-weight: 700;
+  background: var(--card); color: var(--txt2);
+}
+.cat.ativo { background: var(--acento); color: #1a1300; }
+
+.fila { background: var(--bg2); padding: 0.8rem 1.2rem; border-radius: var(--raio); margin-bottom: 1.2rem; font-size: 1.1rem; }
+.link { background: none; border: 0; color: var(--acento); text-decoration: underline; margin-left: 0.6rem; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem; }
+.card {
+  position: relative; display: flex; flex-direction: column; text-align: left;
+  background: var(--card); border: 0.15rem solid transparent; border-radius: var(--raio);
+  overflow: hidden; color: var(--txt); padding: 0;
+}
+.card:hover, .card:focus-visible { border-color: var(--acento); transform: translateY(-0.15rem); }
+.card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
+.card .info { padding: 0.8rem 1rem 1rem; }
+.card .t { font-size: 1.4rem; font-weight: 800; line-height: 1.15; }
+.card .a { font-size: 1.05rem; color: var(--txt2); margin-top: 0.25rem; }
+.card-fila {
+  position: absolute; top: 0.5rem; right: 0.5rem; background: rgba(0,0,0,0.75); color: #fff;
+  border: 0.1rem solid rgba(255,255,255,0.4); border-radius: 99rem; padding: 0.3rem 0.8rem; font-size: 0.95rem; font-weight: 700;
+}
+.card-fila:focus-visible, .card-fila:hover { background: var(--acento); color: #1a1300; }
+.vazio { font-size: 1.3rem; color: var(--txt2); }
+
+.outra { margin-top: 2.5rem; background: var(--bg2); padding: 1.4rem 1.6rem; border-radius: var(--raio); }
+.outra h2 { margin: 0 0 0.3rem; font-size: 1.5rem; }
+.outra p { margin: 0 0 0.8rem; color: var(--txt2); font-size: 1.1rem; }
+.outra-linha { display: flex; gap: 0.7rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
+.outra-linha input { flex: 1 1 16rem; padding: 0.8rem 1rem; font-size: 1.2rem; border-radius: 0.6rem; border: 0.1rem solid #4a3f6b; background: #0f0c18; color: var(--txt); }
+.btn {
+  padding: 0.8rem 1.4rem; font-size: 1.2rem; font-weight: 800; border-radius: 0.7rem;
+  border: 0.12rem solid #5a4d80; background: var(--card); color: var(--txt);
+}
+.btn.primario { background: var(--acento); color: #1a1300; border-color: var(--acento); }
+.erro { color: var(--erro); font-weight: 700; }
+
+/* PALCO */
+#palco { position: fixed; inset: 0; background: #000; z-index: 10; }
+#videoBox { position: absolute; inset: 0; }
+#videoBox iframe, #yt { width: 100%; height: 100%; border: 0; display: block; }
+.barra-topo {
+  position: absolute; top: 0; left: 0; right: 0; padding: 1.2rem 2rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0)); transition: opacity 0.4s;
+  pointer-events: none;
+}
+.tocando-titulo { font-size: 2rem; font-weight: 800; }
+.tocando-artista { font-size: 1.3rem; color: var(--txt2); }
+.proxima { font-size: 1.2rem; color: var(--txt2); text-align: right; max-width: 40%; }
+.controles {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 2rem 1.3rem;
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.9) 35%); transition: opacity 0.4s;
+}
+#palco.escondido .controles, #palco.escondido .barra-topo { opacity: 0; pointer-events: none; }
+#palco.escondido { cursor: none; }
+.linha-btns { display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center; }
+.linha-btns.fim { justify-content: flex-end; margin-top: 1rem; }
+.cbtn {
+  padding: 0.8rem 1.3rem; font-size: 1.3rem; font-weight: 800; border-radius: 0.8rem;
+  border: 0.12rem solid rgba(255,255,255,0.35); background: rgba(30,24,48,0.92); color: #fff;
+}
+.cbtn.grande { background: var(--acento); color: #1a1300; border-color: var(--acento); min-width: 10rem; }
+.cbtn.ativo { border-color: var(--ok); color: var(--ok); }
+.cbtn.mini { font-size: 1rem; padding: 0.5rem 0.9rem; }
+.linha-sliders { display: flex; gap: 1.5rem; align-items: center; margin-top: 1rem; flex-wrap: wrap; font-size: 1.15rem; font-weight: 700; }
+.linha-sliders label { display: flex; align-items: center; gap: 0.6rem; }
+input[type=range] { width: 12rem; accent-color: var(--acento); height: 1.6rem; }
+.sinc { margin-top: 0.8rem; display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-weight: 700; }
+
+.medidor { height: 1.1rem; background: #0f0c18; border-radius: 99rem; overflow: hidden; border: 0.1rem solid #4a3f6b; margin: 0.8rem 0 0.3rem; }
+.medidor div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--ok), var(--acento) 70%, var(--acento2)); transition: width 0.06s linear; }
+.medidor.pequeno { width: 10rem; margin: 0; }
+
+/* LETRA GRANDE */
+#letraGrande {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 3rem 3rem;
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.92) 30%);
+  text-align: center; pointer-events: none;
+}
+#palco:not(.escondido) #letraGrande { bottom: 13rem; background: rgba(0,0,0,0.78); border-radius: var(--raio); margin: 0 2rem; padding: 1.2rem 2rem; }
+#letraAtual { font-size: 3.4rem; font-weight: 900; color: var(--acento); line-height: 1.15; min-height: 1.15em; text-shadow: 0 0.15rem 0.4rem #000; }
+#letraProx { font-size: 2.2rem; font-weight: 700; color: #fff; opacity: 0.85; margin-top: 0.5rem; min-height: 1.2em; }
+#letraAviso { font-size: 1.1rem; color: var(--txt2); margin-top: 0.6rem; }
+
+/* DIÁLOGOS */
+.dlg {
+  background: var(--bg2); color: var(--txt); border: 0.12rem solid #4a3f6b; border-radius: 1.2rem;
+  padding: 1.6rem 2rem; width: min(42rem, 94vw); max-height: 92vh; overflow: auto;
+}
+.dlg::backdrop { background: rgba(0,0,0,0.7); }
+.dlg h2 { margin: 0 0 0.6rem; font-size: 1.8rem; }
+.campo { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.9rem 0; font-weight: 700; font-size: 1.15rem; }
+.campo select { padding: 0.7rem; border-radius: 0.6rem; background: #0f0c18; color: var(--txt); border: 0.1rem solid #4a3f6b; }
+.campo input[type=range] { width: 100%; }
+.nota { color: var(--txt2); font-size: 1.05rem; margin: 0.5rem 0; }
+.atraso { font-weight: 700; font-size: 1.1rem; }
+.passos { font-size: 1.2rem; padding-left: 1.4rem; }
+.passos li { margin-bottom: 0.7rem; }
+
+@media (max-width: 700px) {
+  #home { padding: 1rem; }
+  .logo { font-size: 1.7rem; }
+  .grade { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.8rem; }
+  .card .t { font-size: 1.1rem; }
+  .card .a { font-size: 0.9rem; }
+  .busca input { font-size: 1.2rem; }
+  .cbtn { font-size: 1rem; padding: 0.6rem 0.9rem; }
+  .tocando-titulo { font-size: 1.3rem; }
+  #letraAtual { font-size: 1.8rem; }
+  #letraProx { font-size: 1.2rem; }
+  input[type=range] { width: 8rem; }
+  #palco:not(.escondido) #letraGrande { bottom: 16rem; margin: 0 0.5rem; }
+}

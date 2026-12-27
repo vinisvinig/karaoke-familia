@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Karaokê da Família</title>
+<meta name="theme-color" content="#14101f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TELA INICIAL -->
+<main id="home">
+  <header class="topo">
+    <h1 class="logo"><span aria-hidden="true">🎤</span> Karaokê da Família</h1>
+    <div class="topo-acoes">
+      <button id="btnMic" class="pill mic-off" type="button">Microfones: desligados</button>
+      <button id="btnAjuda" class="pill" type="button">Como ligar na TV</button>
+      <button id="btnTela" class="pill" type="button">Tela cheia</button>
+    </div>
+  </header>
+
+  <div class="busca">
+    <input id="busca" type="search" placeholder="Procurar música ou cantor" autocomplete="off" aria-label="Procurar música ou cantor">
+  </div>
+
+  <nav id="cats" class="cats" aria-label="Categorias"></nav>
+
+  <section id="fila" class="fila" hidden>
+    <strong>Próximas:</strong> <span id="filaLista"></span>
+    <button id="btnLimparFila" class="link" type="button">Limpar</button>
+  </section>
+
+  <section id="grade" class="grade" aria-label="Músicas"></section>
+
+  <section class="outra">
+    <h2>A música não está na lista?</h2>
+    <p>Procure no YouTube um vídeo com "karaokê" no nome, copie o link e cole aqui.</p>
+    <div class="outra-linha">
+      <input id="outraBusca" type="text" placeholder="Nome da música" aria-label="Nome da música">
+      <button id="btnProcurarYT" class="btn" type="button">Procurar no YouTube</button>
+    </div>
+    <div class="outra-linha">
+      <input id="outraLink" type="text" placeholder="Cole aqui o link do YouTube" aria-label="Link do YouTube">
+      <button id="btnCantarLink" class="btn primario" type="button">Cantar</button>
+    </div>
+    <p id="outraErro" class="erro" hidden></p>
+  </section>
+</main>
+
+<!-- TELA DE CANTAR -->
+<section id="palco" hidden>
+  <div id="videoBox"><div id="yt"></div></div>
+
+  <div id="letraGrande" hidden>
+    <div id="letraAtual"></div>
+    <div id="letraProx"></div>
+    <div id="letraAviso"></div>
+  </div>
+
+  <div id="barraTopo" class="barra-topo">
+    <div>
+      <div id="tocandoTitulo" class="tocando-titulo"></div>
+      <div id="tocandoArtista" class="tocando-artista"></div>
+    </div>
+    <div id="proxima" class="proxima"></div>
+  </div>
+
+  <div id="controles" class="controles">
+    <div class="linha-btns">
+      <button id="cVoltar" class="cbtn" type="button">⟵ Escolher outra</button>
+      <button id="cPlay" class="cbtn grande" type="button">⏸ Pausar</button>
+      <button id="cRecomecar" class="cbtn" type="button">↺ Do começo</button>
+      <button id="cProxima" class="cbtn" type="button">Próxima ⏭</button>
+      <button id="cMic" class="cbtn" type="button">🎤 Microfones</button>
+      <button id="cLetra" class="cbtn" type="button">Letra grande</button>
+    </div>
+    <div class="linha-sliders">
+      <label>Música <input id="volMusica" type="range" min="0" max="100" step="5"></label>
+      <label>Voz <input id="volVozPalco" type="range" min="0" max="200" step="5"></label>
+      <label>Eco <input id="ecoPalco" type="range" min="0" max="100" step="5"></label>
+      <div id="medidorPalco" class="medidor pequeno"><div></div></div>
+    </div>
+    <div id="sincLetra" class="sinc" hidden>
+      <span>Letra grande:</span>
+      <button id="sMenos" class="cbtn mini" type="button">Atrasar 0,5 s</button>
+      <button id="sMarcar" class="cbtn mini" type="button">Começou a cantar agora</button>
+      <button id="sMais" class="cbtn mini" type="button">Adiantar 0,5 s</button>
+    </div>
+  </div>
+</section>
+
+<!-- MICROFONES -->
+<dialog id="dlgMic" class="dlg">
+  <h2>Microfones</h2>
+  <p class="nota">Ligue o receptor dos microfones neste aparelho (notebook ou celular) antes de começar.</p>
+  <label class="campo">Qual microfone usar
+    <select id="micSelect"><option value="">Padrão do aparelho</option></select>
+  </label>
+  <div class="linha-btns">
+    <button id="btnMicLigar" class="btn primario" type="button">Ligar microfones</button>
+    <button id="btnMicDesligar" class="btn" type="button" hidden>Desligar</button>
+  </div>
+  <div id="medidor" class="medidor"><div></div></div>
+  <p class="nota">Fale no microfone: a barra tem que mexer.</p>
+  <label class="campo">Volume da voz <input id="volVoz" type="range" min="0" max="200" step="5"></label>
+  <label class="campo">Eco <input id="eco" type="range" min="0" max="100" step="5"></label>
+  <p id="atraso" class="atraso"></p>
+  <p id="micErro" class="erro" hidden></p>
+  <p class="nota">Se der um apito alto, baixe o volume da voz ou afaste o microfone da TV.</p>
+  <div class="linha-btns fim"><button class="btn fechar" type="button">Fechar</button></div>
+</dialog>
+
+<!-- AJUDA -->
+<dialog id="dlgAjuda" class="dlg">
+  <h2>Como ligar na TV</h2>
+  <ol class="passos">
+    <li>Ligue o notebook na TV com um cabo HDMI e escolha essa entrada (HDMI 1, 2...) no controle da TV.</li>
+    <li>Plugue o receptor dos microfones no notebook (se ele for USB-C e o notebook só tiver USB comum, use um adaptador USB-C para USB).</li>
+    <li>Abra este site no Chrome, toque em "Tela cheia" e depois em "Microfones" e "Ligar microfones". Aceite quando o navegador pedir o microfone.</li>
+    <li>Escolha a música. A música e a voz saem juntas pelo som da TV.</li>
+  </ol>
+  <p class="nota">Sem notebook: dá para usar o celular, se ele tiver saída de vídeo pelo USB-C, com um adaptador USB-C que tenha HDMI e mais uma entrada USB para o receptor. Espelhar a tela pelo Wi-Fi atrasa a voz e não é bom para cantar.</p>
+  <p class="nota">Teclas: espaço pausa, Esc volta, M abre os microfones, L liga a letra grande.</p>
+  <div class="linha-btns fim"><button class="btn fechar" type="button">Fechar</button></div>
+</dialog>
+
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
