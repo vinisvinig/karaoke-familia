@@ -446,7 +446,13 @@
       let nxt = '';
       for (let k = i + 1; k < lines.length; k++) { if (lines[k].text) { nxt = lines[k].text; break; } }
       const a = $('#letraAtual'), p = $('#letraProx');
-      if (a.textContent !== cur) a.textContent = cur || (i < 0 ? '♪' : '');
+      let show = cur;
+      if (i < 0) {
+        const first = lines.find((l) => l.text);
+        const secs = first ? Math.ceil(first.t - t) : 99;
+        show = secs <= 5 ? 'Começa em ' + Math.max(secs, 1) + '...' : 'Introdução da música';
+      }
+      if (a.textContent !== show) a.textContent = show;
       if (p.textContent !== nxt) p.textContent = nxt;
     }, 120);
   }
